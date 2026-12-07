@@ -124,12 +124,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             lang="en"
             suppressHydrationWarning
             data-scroll-behavior="smooth"
-            className={cn(
-                "font-sans font-mono scroll-smooth",
-                comfortaa.variable,
-                figtree.variable,
-                fira_code.variable
-            )}
+            className={cn("font-sans scroll-smooth", comfortaa.variable, figtree.variable, fira_code.variable)}
         >
             <head>
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -161,7 +156,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </head>
 
             <body>
-                <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark">
+                <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
                     <NuqsAdapter>
                         <SWRProvider>
                             <Toaster richColors position="top-right" />

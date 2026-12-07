@@ -1,0 +1,201 @@
+"use client"
+
+import { ArrowLeft, Wifi } from "lucide-react"
+import { useTranslations } from "next-intl"
+import { useRouter } from "next/navigation"
+import { useEffect, useState } from "react"
+
+export default function NotFound() {
+    const router = useRouter()
+    const t = useTranslations("not-found")
+    const [mounted, setMounted] = useState(false)
+    const [glitchActive, setGlitchActive] = useState(false)
+    const [particles, setParticles] = useState<Array<{ left: string; top: string; delay: string; duration: string }>>(
+        []
+    )
+
+    useEffect(() => {
+        setMounted(true)
+
+        setParticles(
+            // oxlint-disable-next-line typescript/no-unsafe-assignment
+            [...Array(50)].map(() => ({
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                delay: `${Math.random() * 3}s`,
+                duration: `${2 + Math.random() * 3}s`
+            }))
+        )
+
+        const glitchInterval = setInterval(() => {
+            setGlitchActive(true)
+            setTimeout(() => setGlitchActive(false), 200)
+        }, 3000)
+
+        return () => clearInterval(glitchInterval)
+    }, [])
+
+    return (
+        <>
+            <div className="font-comfortaa min-h-screen bg-linear-to-br from-primary/10 via-background to-background flex items-center justify-center p-4 overflow-hidden relative">
+                {/* Background particles */}
+                <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+                    {particles.map((particle, i) => (
+                        <div
+                            key={i}
+                            className="particle absolute w-1 h-1 bg-primary rounded-full opacity-30"
+                            style={{
+                                left: particle.left,
+                                top: particle.top,
+                                animationDelay: particle.delay,
+                                animationDuration: particle.duration
+                            }}
+                        />
+                    ))}
+                </div>
+
+                {/* Floating geometric shapes */}
+                <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+                    <div className="shape-square absolute w-20 h-20 border-2 border-primary/30 rotate-45 top-20 left-20 md:w-12 md:h-12 md:top-8 md:left-8" />
+                    <div
+                        className="shape-circle absolute w-12 h-12 bg-linear-to-r from-primary/20 to-primary/10 rounded-full top-40 right-32 md:w-8 md:h-8 md:top-24 md:right-8"
+                        style={{ animationDelay: "1s" }}
+                    />
+                    <div
+                        className="shape-ring absolute w-16 h-16 border-2 border-primary/30 rounded-full bottom-32 left-40 md:w-10 md:h-10 md:bottom-16 md:left-8"
+                        style={{ animationDelay: "2s" }}
+                    />
+                </div>
+
+                <div
+                    className={`text-center flex flex-col gap-8 md:gap-6 relative z-10 transition-all duration-1000 ease-out ${
+                        mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+                    }`}
+                >
+                    {/* Main 404 Text */}
+                    <div className="relative">
+                        <h1
+                            className={`text-404 font-comfortaa text-[clamp(4rem,15vw,9rem)] font-black text-foreground tracking-widest m-0 relative transition-all duration-200 ${
+                                glitchActive ? "glitch-active" : ""
+                            }`}
+                        >
+                            404
+                        </h1>
+
+                        {/* Glitch overlay */}
+                        {glitchActive && (
+                            <>
+                                <h1
+                                    className="text-404-glitch absolute inset-0 text-[clamp(4rem,15vw,9rem)] font-comfortaa font-black tracking-widest m-0 opacity-70 text-destructive translate-x-1 -translate-y-1"
+                                    aria-hidden="true"
+                                >
+                                    404
+                                </h1>
+                                <h1
+                                    className="text-404-glitch absolute inset-0 text-[clamp(4rem,15vw,9rem)] font-comfortaa font-black tracking-widest m-0 opacity-70 text-primary -translate-x-1 translate-y-1"
+                                    aria-hidden="true"
+                                >
+                                    404
+                                </h1>
+                            </>
+                        )}
+                    </div>
+
+                    {/* Subtitle */}
+                    <div className="subtitle-container flex flex-col gap-4">
+                        <h2 className="font-comfortaa text-[clamp(1.5rem,4vw,2rem)] font-bold text-foreground m-0">
+                            {t("heading")}
+                        </h2>
+                        <p className="text-muted-foreground text-[clamp(1rem,2.5vw,1.25rem)] max-w-md mx-auto leading-relaxed m-0">
+                            {t("description")}
+                        </p>
+                    </div>
+
+                    {/* Animated Icon */}
+                    <div className="icon-container flex justify-center" aria-hidden="true">
+                        <div className="relative">
+                            <Wifi className="wifi-icon w-16 h-16 text-primary" />
+                            <div className="icon-pulse absolute inset-0 w-16 h-16 border-2 border-primary/30 rounded-full" />
+                        </div>
+                    </div>
+
+                    {/* Action Button */}
+                    <div className="button-container flex justify-center">
+                        <button
+                            onClick={() => router.back()}
+                            className="px-6 py-3 rounded-lg font-semibold transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center gap-2 border-2 border-primary text-primary bg-transparent hover:bg-primary hover:text-primary-foreground hover:shadow-lg hover:shadow-primary/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        >
+                            <ArrowLeft className="w-5 h-5" aria-hidden="true" />
+                            {t("go-back")}
+                        </button>
+                    </div>
+
+                    {/* Error Code */}
+                    <div className="error-code">
+                        <p className="text-xs text-muted-foreground font-mono m-0">{t("error-code")}</p>
+                    </div>
+                </div>
+            </div>
+
+            <style>{`
+                @keyframes pulse-particle {
+                    0%, 100% { opacity: 0.3; transform: scale(1); }
+                    50% { opacity: 0.8; transform: scale(1.1); }
+                }
+                @keyframes spin-shape {
+                    from { transform: rotate(45deg); }
+                    to { transform: rotate(405deg); }
+                }
+                @keyframes bounce-shape {
+                    0%, 20%, 53%, 80%, 100% { transform: translateY(0); }
+                    40%, 43% { transform: translateY(-0.75rem); }
+                    70% { transform: translateY(-0.375rem); }
+                    90% { transform: translateY(-0.125rem); }
+                }
+                @keyframes ping-pulse {
+                    75%, 100% { transform: scale(2); opacity: 0; }
+                }
+                @keyframes glitch-shake {
+                    0%, 100% { transform: skewX(0deg); }
+                    25% { transform: skewX(2deg) translateX(2px); }
+                    50% { transform: skewX(-1deg) translateX(-1px); }
+                    75% { transform: skewX(1deg) translateX(1px); }
+                }
+                @keyframes fade-in {
+                    from { opacity: 0; transform: translateY(1.25rem); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+
+                .particle { animation: pulse-particle 2s infinite; }
+                .shape-square { animation: spin-shape 20s linear infinite; }
+                .shape-circle { animation: bounce-shape 2s infinite; }
+                .shape-ring { animation: pulse-particle 3s infinite; }
+                .wifi-icon { animation: pulse-particle 2s infinite; }
+                .icon-pulse { animation: ping-pulse 2s infinite; }
+
+                .text-404 {
+                    text-shadow:
+                        4px 4px 0px color-mix(in oklch, var(--primary) 85%, transparent),
+                        8px 8px 0px color-mix(in oklch, var(--primary) 65%, transparent),
+                        12px 12px 0px color-mix(in oklch, var(--primary) 50%, transparent),
+                        16px 16px 0px color-mix(in oklch, var(--primary) 35%, transparent),
+                        20px 20px 0px color-mix(in oklch, var(--primary) 20%, transparent),
+                        0 0 20px color-mix(in oklch, var(--primary) 50%, transparent),
+                        0 0 40px color-mix(in oklch, var(--primary) 30%, transparent),
+                        0 0 60px color-mix(in oklch, var(--primary) 20%, transparent);
+                }
+                .text-404.glitch-active { animation: glitch-shake 0.2s ease-in-out; }
+                .text-404-glitch {
+                    text-shadow:
+                        2px 2px 0px currentColor, 4px 4px 0px currentColor,
+                        6px 6px 0px currentColor, 8px 8px 0px currentColor;
+                }
+
+                .subtitle-container { animation: fade-in 0.8s ease-out 0.5s forwards; opacity: 0; }
+                .icon-container { animation: fade-in 0.8s ease-out 1s forwards; opacity: 0; }
+                .button-container { animation: fade-in 0.8s ease-out 1.3s forwards; opacity: 0; }
+                .error-code { animation: fade-in 0.8s ease-out 1.6s forwards; opacity: 0; }
+            `}</style>
+        </>
+    )
+}

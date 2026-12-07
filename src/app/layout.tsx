@@ -1,4 +1,4 @@
-import { Figtree, Fira_Code, Comfortaa, Noto_Sans_Bengali } from "next/font/google"
+import { Figtree, Fira_Code, Comfortaa } from "next/font/google"
 import { TemporalPolyfill } from "@/components/polyfill"
 import { SWRProvider } from "@/components/swr-provider"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
@@ -13,9 +13,8 @@ import "./globals.css"
 import Script from "next/script"
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-sans" })
-const firaCode = Fira_Code({ subsets: ["latin"], variable: "--font-mono" })
-const comfortaa = Comfortaa({ subsets: ["latin"], variable: "--font-comfortaa" })
-const notoSansBengali = Noto_Sans_Bengali({ subsets: ["bengali"], variable: "--font-bng" })
+const fira_code = Fira_Code({ subsets: ["latin"], variable: "--font-mono" })
+const comfortaa = Comfortaa({ subsets: ["latin"], variable: "--font-heading" })
 
 temporal()
 
@@ -126,11 +125,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             suppressHydrationWarning
             data-scroll-behavior="smooth"
             className={cn(
-                "font-sans scroll-smooth",
-                figtree.variable,
-                firaCode.variable,
+                "font-sans font-mono scroll-smooth",
                 comfortaa.variable,
-                notoSansBengali.variable
+                figtree.variable,
+                fira_code.variable
             )}
         >
             <head>

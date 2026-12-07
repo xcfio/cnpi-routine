@@ -1,17 +1,12 @@
 import type { Metadata } from "next"
 import { Figtree, Fira_Code } from "next/font/google"
 import { ReactNode } from "react"
-import "./globals.css"
+import { cn } from "@/lib/utils"
+import "@/components/arc/foundation.css"
+import "@/app/globals.css"
 
-const figtree = Figtree({
-    variable: "--font-sans",
-    subsets: ["latin"]
-})
-
-const firaCode = Fira_Code({
-    variable: "--font-mono",
-    subsets: ["latin"]
-})
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-sans" })
+const firaCode = Fira_Code({ variable: "--font-mono", subsets: ["latin"] })
 
 export const metadata: Metadata = {
     title: "Create Next App",
@@ -20,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
     return (
-        <html lang="en" className={`${figtree.variable} ${firaCode.variable} h-full antialiased`}>
+        <html lang="en" className={cn(firaCode.variable, figtree.variable, "h-full", "antialiased", "font-sans")}>
             <body className="min-h-full flex flex-col">{children}</body>
         </html>
     )

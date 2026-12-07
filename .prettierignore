@@ -1,3 +1,4 @@
+arc
 pnpm*.yaml
 log.*
 !log.ts

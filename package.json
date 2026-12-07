@@ -5,6 +5,8 @@
     "type": "module",
     "license": "MIT",
     "scripts": {
+        "studio": "drizzle-kit studio --port=2700 --config=drizzle.config.ts",
+        "gen": "drizzle-kit generate",
         "dev": "next dev --port=7700",
         "build": "next build",
         "start": "next start",

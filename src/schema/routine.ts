@@ -2,6 +2,7 @@ import { Department } from "@/schema/department"
 import { Semester } from "@/schema/semester"
 import { Phone, UUID } from "@/schema/util"
 import { Section } from "@/schema/section"
+import { Subject } from "@/schema/subject"
 import { Period } from "@/schema/period"
 import { Shift } from "@/schema/shift"
 import { Room } from "@/schema/room"
@@ -17,19 +18,7 @@ export const Routine = Type.Object({
     day: Week,
     start: Period,
     end: Period,
+    subject: Subject,
     room: Room,
     teacher: Phone
 })
-
-type Routine = {
-    id: typeof UUID
-    department: string
-    shift: string
-    section: string
-    day: string
-    start_time: string
-    end_time: string
-    subject_code: string
-    teacher_id: string
-    room: string
-}

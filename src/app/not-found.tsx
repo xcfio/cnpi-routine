@@ -1,13 +1,11 @@
 "use client"
 
 import { ArrowLeft, Wifi } from "lucide-react"
-import { useTranslations } from "next-intl"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 
 export default function NotFound() {
     const router = useRouter()
-    const t = useTranslations("not-found")
     const [mounted, setMounted] = useState(false)
     const [glitchActive, setGlitchActive] = useState(false)
     const [particles, setParticles] = useState<Array<{ left: string; top: string; delay: string; duration: string }>>(
@@ -104,10 +102,11 @@ export default function NotFound() {
                     {/* Subtitle */}
                     <div className="subtitle-container flex flex-col gap-4">
                         <h2 className="font-comfortaa text-[clamp(1.5rem,4vw,2rem)] font-bold text-foreground m-0">
-                            {t("heading")}
+                            Oops! Page Not Found
                         </h2>
                         <p className="text-muted-foreground text-[clamp(1rem,2.5vw,1.25rem)] max-w-md mx-auto leading-relaxed m-0">
-                            {t("description")}
+                            The page you are looking for might have been removed, had its name changed, or is
+                            temporarily unavailable.
                         </p>
                     </div>
 
@@ -126,13 +125,13 @@ export default function NotFound() {
                             className="px-6 py-3 rounded-lg font-semibold transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center gap-2 border-2 border-primary text-primary bg-transparent hover:bg-primary hover:text-primary-foreground hover:shadow-lg hover:shadow-primary/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                         >
                             <ArrowLeft className="w-5 h-5" aria-hidden="true" />
-                            {t("go-back")}
+                            Go Back
                         </button>
                     </div>
 
                     {/* Error Code */}
                     <div className="error-code">
-                        <p className="text-xs text-muted-foreground font-mono m-0">{t("error-code")}</p>
+                        <p className="text-xs text-muted-foreground font-mono m-0">Error Code: 404 - Not Found</p>
                     </div>
                 </div>
             </div>

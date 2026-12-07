@@ -17,6 +17,7 @@ export default defineConfig({
         "**/.next",
         "**/.temp",
         "**/out",
+        "**/arc",
         "**/.expo",
         "**/.agents",
         "**/.claude"

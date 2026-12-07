@@ -1,0 +1,62 @@
+{
+    "name": "cnpi-routine",
+    "version": "1.0.0",
+    "main": "index.js",
+    "type": "module",
+    "license": "MIT",
+    "scripts": {
+        "dev": "next dev --port=7700",
+        "build": "next build",
+        "start": "next start",
+        "test": "tsc --noEmit",
+        "fmt": "prettier --config=.prettierrc --write .",
+        "fmt:test": "prettier --config=.prettierrc --check .",
+        "lint": "oxlint --config=oxlint.config.mts .",
+        "lint:fix": "oxlint --config=oxlint.config.mts --fix .",
+        "preinstall": "npx only-allow pnpm",
+        "update": "pnpm update --latest -r"
+    },
+    "author": {
+        "name": "xcfio",
+        "email": "xcfio@proton.me",
+        "url": "https://xcfio.com"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/xcfio/cnpi-routine"
+    },
+    "bugs": {
+        "url": "https://github.com/xcfio/cnpi-routine/issues",
+        "email": "xcfio@proton.me"
+    },
+    "engines": {
+        "node": ">=26.2"
+    },
+    "packageManager": "pnpm@12.26.0",
+    "dependencies": {
+        "drizzle-orm": "1.0.0-rc.6",
+        "next": "16.5.0",
+        "postgres": "^4.2.0",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "typebox": "^1.4.8"
+    },
+    "devDependencies": {
+        "@commitlint/config-conventional": "^21.3.0",
+        "@commitlint/format": "^21.3.0",
+        "@commitlint/types": "^21.3.0",
+        "@tailwindcss/turbopack": "4.3.5",
+        "@types/node": "^26.6.11",
+        "@types/react": "^19.3.3",
+        "@types/react-dom": "^19.3.0",
+        "commitlint": "^21.3.0",
+        "drizzle-kit": "1.0.0-rc.6",
+        "lefthook": "^2.3.1",
+        "oxlint": "^1.96.0",
+        "oxlint-plugin-eslint": "^1.96.0",
+        "oxlint-tsgolint": "^7.0.2009",
+        "prettier": "^3.10.2",
+        "tailwindcss": "4.3.5",
+        "typescript": "7.0.2"
+    }
+}

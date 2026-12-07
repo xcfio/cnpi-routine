@@ -5,4 +5,4 @@ export type ReadOnlyDepartment = {
     readonly name: string
     readonly code: number
 }
-export type Department = ReadOnlyDepartment & { books: Map<Semester, DepartmentBooks> }
+export type Department = ReadOnlyDepartment & { subject: Map<Semester, DepartmentBooks> }

@@ -8,5 +8,5 @@ export const ReadOnlyDepartment69: ReadOnlyDepartment = {
 
 export const Department69: Department = {
     ...ReadOnlyDepartment69,
-    books: Books69
+    subject: Books69
 }

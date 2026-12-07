@@ -1,9 +1,7 @@
 import { Figtree, Fira_Code, Comfortaa, Noto_Sans_Bengali } from "next/font/google"
 import { TemporalPolyfill } from "@/components/polyfill"
-import { getLocale, getMessages } from "next-intl/server"
 import { SWRProvider } from "@/components/swr-provider"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
-import { NextIntlClientProvider } from "next-intl"
 import { Toaster } from "@/components/ui/sonner"
 import { ThemeProvider } from "next-themes"
 import { temporal } from "@/lib/temporal"
@@ -121,13 +119,10 @@ const jsonLd = {
     ]
 }
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-    const locale = await getLocale()
-    const messages = await getMessages()
-
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
         <html
-            lang={locale}
+            lang="en"
             suppressHydrationWarning
             data-scroll-behavior="smooth"
             className={cn(
@@ -169,15 +164,13 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
             <body>
                 <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark">
-                    <NextIntlClientProvider locale={locale} messages={messages}>
-                        <NuqsAdapter>
-                            <SWRProvider>
-                                <Toaster richColors position="top-right" />
-                                {children}
-                                <TemporalPolyfill />
-                            </SWRProvider>
-                        </NuqsAdapter>
-                    </NextIntlClientProvider>
+                    <NuqsAdapter>
+                        <SWRProvider>
+                            <Toaster richColors position="top-right" />
+                            {children}
+                            <TemporalPolyfill />
+                        </SWRProvider>
+                    </NuqsAdapter>
                 </ThemeProvider>
             </body>
         </html>

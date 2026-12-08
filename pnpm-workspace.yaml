@@ -11,5 +11,4 @@ permissions:
     skills: true
 skills:
   dirs:
-    - .agents/skills
     - .claude/skills

@@ -1,5 +1,6 @@
 arc
 pnpm*.yaml
+*-lock.*
 log.*
 !log.ts
 .agents

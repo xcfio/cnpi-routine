@@ -39,7 +39,7 @@ export function Footer() {
             <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
                 <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
                     <div>
-                        <Link href="#home" className="flex items-center gap-1">
+                        <Link href="#home" className="flex items-center gap-1 font-heading">
                             <Logo />
                             <span className="text-lg font-semibold tracking-tight">{config.name}</span>
                         </Link>
@@ -60,7 +60,7 @@ export function Footer() {
 
                     {FooterSections.map((column) => (
                         <div key={column.heading}>
-                            <h3 className="text-sm font-semibold">{column.heading}</h3>
+                            <h3 className="text-sm font-semibold font-heading">{column.heading}</h3>
                             <ul className="mt-4 flex flex-col gap-3">
                                 {column.links.map((link) => (
                                     <li key={link.label}>
@@ -79,12 +79,22 @@ export function Footer() {
 
                 <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border/60 pt-8 sm:flex-row">
                     <p className="text-xs text-muted-foreground">
-                        © {Temporal.Now.plainDateISO().year} MIT License. All rights reserved.
+                        © {Temporal.Now.plainDateISO().year} {config.authors[0].name}. Released under the{" "}
+                        <Link
+                            className="hover:underline active:underline"
+                            href="https://github.com/xcfio/cnpi-routine/blob/main/LICENSE"
+                        >
+                            MIT License
+                        </Link>
+                        .
                     </p>
 
                     <Tooltip>
-                        <TooltipTrigger className="text-xs text-muted-foreground">
-                            Routine last updated: {config.edited.toPlainDate().toLocaleString("en-UK")}
+                        <TooltipTrigger
+                            render={<time dateTime={config.edited.toPlainDate().toString()} />}
+                            className="text-xs text-muted-foreground"
+                        >
+                            Last updated: {config.edited.toPlainDate().toLocaleString("en-GB")}
                         </TooltipTrigger>
                         <TooltipPopup>
                             {config.edited.toLocaleString("en-BD", {

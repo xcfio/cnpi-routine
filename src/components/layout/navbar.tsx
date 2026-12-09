@@ -7,7 +7,11 @@ export function Navbar() {
     return (
         <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
             <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
-                <Link variant={"ghost"} href="/" className="flex items-center gap-1 px-0 hover:bg-background">
+                <Link
+                    variant={"ghost"}
+                    href="/"
+                    className="flex items-center gap-2 px-0 hover:bg-background font-heading"
+                >
                     <Logo />
                     <span className="text-lg font-semibold tracking-tight">Class Routine</span>
                 </Link>

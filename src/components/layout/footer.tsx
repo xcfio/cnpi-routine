@@ -1,3 +1,4 @@
+import { Tooltip, TooltipPopup, TooltipTrigger } from "@/components/ui/tooltip"
 import { Globe, Mail, MessageCircle } from "lucide-react"
 import { Logo } from "@/components/icon/logo"
 import { config } from "@/lib/config"
@@ -80,9 +81,19 @@ export function Footer() {
                     <p className="text-xs text-muted-foreground">
                         © {Temporal.Now.plainDateISO().year} MIT License. All rights reserved.
                     </p>
-                    <p className="text-xs text-muted-foreground">
-                        Routine last updated: {config.edited.toLocaleString("en-UK")}
-                    </p>
+
+                    <Tooltip>
+                        <TooltipTrigger className="text-xs text-muted-foreground">
+                            Routine last updated: {config.edited.toPlainDate().toLocaleString("en-UK")}
+                        </TooltipTrigger>
+                        <TooltipPopup>
+                            {config.edited.toLocaleString("en-BD", {
+                                dateStyle: "full",
+                                timeStyle: "full",
+                                hour12: true
+                            })}
+                        </TooltipPopup>
+                    </Tooltip>
                 </div>
             </div>
         </footer>

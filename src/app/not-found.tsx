@@ -35,13 +35,13 @@ export default function NotFound() {
 
     return (
         <>
-            <div className="font-comfortaa min-h-screen bg-linear-to-br from-primary/10 via-background to-background flex items-center justify-center p-4 overflow-hidden relative">
+            <div className="font-comfortaa min-h-screen bg-linear-to-br from-blue-900 via-teal-900 to-blue-900 flex items-center justify-center p-4 overflow-hidden relative">
                 {/* Background particles */}
                 <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
                     {particles.map((particle, i) => (
                         <div
                             key={i}
-                            className="particle absolute w-1 h-1 bg-primary rounded-full opacity-30"
+                            className="particle absolute w-1 h-1 bg-teal-300 rounded-full opacity-30"
                             style={{
                                 left: particle.left,
                                 top: particle.top,
@@ -54,13 +54,13 @@ export default function NotFound() {
 
                 {/* Floating geometric shapes */}
                 <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-                    <div className="shape-square absolute w-20 h-20 border-2 border-primary/30 rotate-45 top-20 left-20 md:w-12 md:h-12 md:top-8 md:left-8" />
+                    <div className="shape-square absolute w-20 h-20 border-2 border-teal-500/30 rotate-45 top-20 left-20 md:w-12 md:h-12 md:top-8 md:left-8" />
                     <div
-                        className="shape-circle absolute w-12 h-12 bg-linear-to-r from-primary/20 to-primary/10 rounded-full top-40 right-32 md:w-8 md:h-8 md:top-24 md:right-8"
+                        className="shape-circle absolute w-12 h-12 bg-linear-to-r from-teal-500/20 to-cyan-500/20 rounded-full top-40 right-32 md:w-8 md:h-8 md:top-24 md:right-8"
                         style={{ animationDelay: "1s" }}
                     />
                     <div
-                        className="shape-ring absolute w-16 h-16 border-2 border-primary/30 rounded-full bottom-32 left-40 md:w-10 md:h-10 md:bottom-16 md:left-8"
+                        className="shape-ring absolute w-16 h-16 border-2 border-cyan-500/30 rounded-full bottom-32 left-40 md:w-10 md:h-10 md:bottom-16 md:left-8"
                         style={{ animationDelay: "2s" }}
                     />
                 </div>
@@ -73,7 +73,7 @@ export default function NotFound() {
                     {/* Main 404 Text */}
                     <div className="relative">
                         <h1
-                            className={`text-404 font-comfortaa text-[clamp(4rem,15vw,9rem)] font-black text-foreground tracking-widest m-0 relative transition-all duration-200 ${
+                            className={`text-404 font-comfortaa text-[clamp(4rem,15vw,9rem)] font-black text-white tracking-widest m-0 relative transition-all duration-200 ${
                                 glitchActive ? "glitch-active" : ""
                             }`}
                         >
@@ -84,13 +84,13 @@ export default function NotFound() {
                         {glitchActive && (
                             <>
                                 <h1
-                                    className="text-404-glitch absolute inset-0 text-[clamp(4rem,15vw,9rem)] font-comfortaa font-black tracking-widest m-0 opacity-70 text-destructive translate-x-1 -translate-y-1"
+                                    className="text-404-glitch absolute inset-0 text-[clamp(4rem,15vw,9rem)] font-comfortaa font-black tracking-widest m-0 opacity-70 text-red-500 translate-x-1 -translate-y-1"
                                     aria-hidden="true"
                                 >
                                     404
                                 </h1>
                                 <h1
-                                    className="text-404-glitch absolute inset-0 text-[clamp(4rem,15vw,9rem)] font-comfortaa font-black tracking-widest m-0 opacity-70 text-primary -translate-x-1 translate-y-1"
+                                    className="text-404-glitch absolute inset-0 text-[clamp(4rem,15vw,9rem)] font-comfortaa font-black tracking-widest m-0 opacity-70 text-cyan-500 -translate-x-1 translate-y-1"
                                     aria-hidden="true"
                                 >
                                     404
@@ -101,20 +101,20 @@ export default function NotFound() {
 
                     {/* Subtitle */}
                     <div className="subtitle-container flex flex-col gap-4">
-                        <h2 className="font-comfortaa text-[clamp(1.5rem,4vw,2rem)] font-bold text-foreground m-0">
+                        <h2 className="font-comfortaa text-[clamp(1.5rem,4vw,2rem)] font-bold text-white m-0">
                             Oops! Page Not Found
                         </h2>
-                        <p className="text-muted-foreground text-[clamp(1rem,2.5vw,1.25rem)] max-w-md mx-auto leading-relaxed m-0">
-                            The page you are looking for might have been removed, had its name changed, or is
-                            temporarily unavailable.
+                        <p className="text-gray-300 text-[clamp(1rem,2.5vw,1.25rem)] max-w-md mx-auto leading-relaxed m-0">
+                            The page you're looking for seems to have vanished into the digital void. Don't worry, we'll
+                            help you find your way back.
                         </p>
                     </div>
 
                     {/* Animated Icon */}
                     <div className="icon-container flex justify-center" aria-hidden="true">
                         <div className="relative">
-                            <Wifi className="wifi-icon w-16 h-16 text-primary" />
-                            <div className="icon-pulse absolute inset-0 w-16 h-16 border-2 border-primary/30 rounded-full" />
+                            <Wifi className="wifi-icon w-16 h-16 text-teal-500" />
+                            <div className="icon-pulse absolute inset-0 w-16 h-16 border-2 border-teal-500/30 rounded-full" />
                         </div>
                     </div>
 
@@ -122,7 +122,7 @@ export default function NotFound() {
                     <div className="button-container flex justify-center">
                         <button
                             onClick={() => router.back()}
-                            className="px-6 py-3 rounded-lg font-semibold transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center gap-2 border-2 border-primary text-primary bg-transparent hover:bg-primary hover:text-primary-foreground hover:shadow-lg hover:shadow-primary/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                            className="px-6 py-3 rounded-lg font-semibold transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center gap-2 border-2 border-teal-500 text-teal-300 bg-transparent hover:bg-teal-500 hover:text-white hover:shadow-[0_10px_25px_rgba(20,184,166,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
                         >
                             <ArrowLeft className="w-5 h-5" aria-hidden="true" />
                             Go Back
@@ -131,7 +131,7 @@ export default function NotFound() {
 
                     {/* Error Code */}
                     <div className="error-code">
-                        <p className="text-xs text-muted-foreground font-mono m-0">Error Code: 404 - Not Found</p>
+                        <p className="text-xs text-gray-400 font-mono m-0">ERROR_CODE: PAGE_NOT_FOUND_404</p>
                     </div>
                 </div>
             </div>
@@ -174,14 +174,12 @@ export default function NotFound() {
 
                 .text-404 {
                     text-shadow:
-                        4px 4px 0px color-mix(in oklch, var(--primary) 85%, transparent),
-                        8px 8px 0px color-mix(in oklch, var(--primary) 65%, transparent),
-                        12px 12px 0px color-mix(in oklch, var(--primary) 50%, transparent),
-                        16px 16px 0px color-mix(in oklch, var(--primary) 35%, transparent),
-                        20px 20px 0px color-mix(in oklch, var(--primary) 20%, transparent),
-                        0 0 20px color-mix(in oklch, var(--primary) 50%, transparent),
-                        0 0 40px color-mix(in oklch, var(--primary) 30%, transparent),
-                        0 0 60px color-mix(in oklch, var(--primary) 20%, transparent);
+                        4px 4px 0px #14b8a6, 8px 8px 0px #0891b2,
+                        12px 12px 0px #0e7490, 16px 16px 0px #155e75,
+                        20px 20px 0px #164e63,
+                        0 0 20px rgba(20,184,166,0.5),
+                        0 0 40px rgba(20,184,166,0.3),
+                        0 0 60px rgba(20,184,166,0.2);
                 }
                 .text-404.glitch-active { animation: glitch-shake 0.2s ease-in-out; }
                 .text-404-glitch {

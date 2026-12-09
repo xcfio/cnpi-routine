@@ -4,6 +4,7 @@ export const config = {
     description:
         "CNPI Routine is a web application designed to help users manage their daily routines efficiently. It provides a user-friendly interface and various features to track and organize tasks, ensuring productivity and time management.",
     url: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://routine-cnpi.netlify.app"),
+    edited: new Temporal.PlainDate(2026, 12, 7),
     authors: [
         {
             name: "Omar Faruk",

@@ -39,7 +39,7 @@ export function Footer() {
             <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
                 <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
                     <div>
-                        <Link href="#home" className="flex items-center gap-1 font-heading">
+                        <Link href="/" className="flex items-center gap-1 font-heading">
                             <Logo />
                             <span className="text-lg font-semibold tracking-tight">{config.name}</span>
                         </Link>

@@ -1,11 +1,18 @@
-import { Footer } from "@/components/layout/footer"
-import { Navbar } from "@/components/layout/navbar"
+"use client"
+import { useIsMobile } from "@/hooks/use-media-query"
+import { RoutineStore } from "@/store/routine"
+import { QueryStore } from "@/store/query"
 
 export default function Home() {
-    return (
-        <>
-            <Navbar />
-            <Footer />
-        </>
-    )
+    const phone = useIsMobile()
+
+    return phone ? <L48rem /> : <M48rem />
+}
+
+function L48rem() {
+    return <p></p>
+}
+
+function M48rem() {
+    return <p></p>
 }

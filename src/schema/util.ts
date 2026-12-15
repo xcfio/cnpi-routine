@@ -3,9 +3,9 @@ import { Type } from "typebox"
 
 export const UUID = Type.String({
     description:
-        "Universally unique identifier (UUID) in canonical 8-4-4-4-12 hexadecimal format, using lowercase letters only (e.g. a UUIDv7). Used as a unique ID for records.",
-    examples: [typeof randomUUIDv7 === "function" ? randomUUIDv7() : "00000000-0000-7000-8000-000000000000"],
-    pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        "UUIDv7 (RFC 9562) in canonical 8-4-4-4-12 hexadecimal format, using lowercase letters only. Time-ordered unique ID for records.",
+    examples: [typeof randomUUIDv7 === "function" ? randomUUIDv7() : "01890a5d-ac96-774b-bcce-b302099a8057"],
+    pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
 })
 
 export const Phone = Type.String({

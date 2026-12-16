@@ -2,6 +2,8 @@ allowBuilds:
   lefthook: true
   sharp: false
   unrs-resolver: false
+minimumReleaseAgeExclude:
+    - typebox-to-valibot@0.0.2
 permissions:
   '@parcel/watcher':
     build: true

@@ -1,15 +1,20 @@
 "use client"
 
-import { useQueryState, parseAsInteger } from "nuqs"
-import { req, res } from "@/schema/api"
+import { useQueryStates, parseAsInteger, parseAsString } from "nuqs"
+import { QueryStore } from "@/store/query"
+import { Value } from "typebox/value"
+import type { Static } from "typebox"
+import { req } from "@/schema/api"
 
-export default () => {
-    const query = {
-        department: useQueryState("department", parseAsInteger),
-        semester: useQueryState("semester", parseAsInteger),
-        shift: useQueryState("shift", parseAsInteger),
-        section: useQueryState("section", { defaultValue: "A" })
-    }
+export default function RoutinePage() {
+    const [params] = useQueryStates({
+        department: parseAsInteger,
+        semester: parseAsInteger,
+        shift: parseAsInteger,
+        section: parseAsString.withDefault("A")
+    })
+
+    const query: Static<typeof req> | null = Value.Check(req, params) ? params : QueryStore()
 
     return <p>{JSON.stringify(query)}</p>
 }

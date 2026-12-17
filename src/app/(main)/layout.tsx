@@ -5,8 +5,10 @@ import { ReactNode } from "react"
 export default function MainLayout({ children }: { children: ReactNode }) {
     return (
         <>
-            <Navbar />
-            {children}
+            <div className="flex flex-col min-h-svh min-w-svw">
+                <Navbar />
+                {children}
+            </div>
             <Footer />
         </>
     )

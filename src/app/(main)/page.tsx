@@ -3,10 +3,12 @@
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Field as UIField, FieldError, FieldLabel } from "@/components/ui/field"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Form, Field, useForm } from "@formisch/react"
 import { Button } from "@/components/ui/button"
 import { toValibot } from "typebox-to-valibot"
 import { useRouter } from "next/navigation"
+import { CircleAlert } from "lucide-react"
 import { QueryStore } from "@/store/query"
 import { valuesOf } from "@/schema/util"
 import { InferOutput } from "valibot"
@@ -39,7 +41,7 @@ export default () => {
             )
         } else {
             const errors = Value.Errors(req, data)
-            setError(JSON.stringify(errors))
+            setError(JSON.stringify(errors, null, 2))
         }
     }
 
@@ -51,6 +53,14 @@ export default () => {
                     <CardDescription id="routine-help"> All fields are required except section.</CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col">
+                    {error && (
+                        <Alert variant="error" className="mb-5">
+                            <CircleAlert />
+                            <AlertTitle>We couldn’t load your routine.</AlertTitle>
+                            <AlertDescription>{error}</AlertDescription>
+                        </Alert>
+                    )}
+
                     <Form
                         of={form}
                         onSubmit={onSubmit}
@@ -249,12 +259,6 @@ export default () => {
                                 )
                             }}
                         </Field>
-
-                        {error && (
-                            <p role="alert" className="text-sm text-destructive-foreground sm:col-span-2">
-                                We couldn’t load your routine. Check your selections and try again.
-                            </p>
-                        )}
 
                         <div className="flex sm:col-span-2 sm:justify-end">
                             <Button

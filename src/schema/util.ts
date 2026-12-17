@@ -1,5 +1,5 @@
 import { randomUUIDv7 } from "node:crypto"
-import { Type } from "typebox"
+import { TLiteral, TLiteralValue, TUnion, Type } from "typebox"
 
 export const UUID = Type.String({
     description:
@@ -16,3 +16,10 @@ export const Phone = Type.String({
         "Bangladesh mobile number in local format: 11 digits starting with 01, followed by an operator digit from 3 to 9 and 8 more digits. No country code.",
     examples: ["01712345678", "01912345678", "01312345678"]
 })
+
+export function valuesOf<T extends TLiteralValue>(schema: TUnion<(TLiteral<T> & { description?: string })[]>) {
+    return schema.anyOf.map((s) => ({
+        code: s.const,
+        description: s.description ?? ""
+    }))
+}

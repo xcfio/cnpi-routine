@@ -2,12 +2,12 @@ import { Type } from "typebox"
 
 export const Department = Type.Union(
     [
-        Type.Literal(67, { description: "Electrical Technology (code 67)" }),
-        Type.Literal(68, { description: "Electronics Technology (code 68)" }),
-        Type.Literal(69, { description: "Food Technology (code 69)" }),
-        Type.Literal(72, { description: "Refrigeration and Air Conditioning Technology (code 72)" }),
-        Type.Literal(85, { description: "Computer Science and Technology (code 85)" }),
-        Type.Literal(92, { description: "Mechatronics Technology (code 92)" })
+        Type.Literal(67, { description: "67 - Electrical Technology" }),
+        Type.Literal(68, { description: "68 - Electronics Technology" }),
+        Type.Literal(69, { description: "69 - Food Technology" }),
+        Type.Literal(72, { description: "72 - Refrigeration and Air Conditioning Technology" }),
+        Type.Literal(85, { description: "85 - Computer Science and Technology" }),
+        Type.Literal(92, { description: "92 - Mechatronics Technology" })
     ],
     {
         description:

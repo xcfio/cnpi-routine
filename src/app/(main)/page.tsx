@@ -5,10 +5,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Field as UIField, FieldError, FieldLabel } from "@/components/ui/field"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Form, Field, useForm } from "@formisch/react"
+import { ArrowRight, CircleAlert } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { toValibot } from "typebox-to-valibot"
 import { useRouter } from "next/navigation"
-import { CircleAlert } from "lucide-react"
 import { QueryStore } from "@/store/query"
 import { valuesOf } from "@/schema/util"
 import { InferOutput } from "valibot"
@@ -261,13 +261,9 @@ export default () => {
                         </Field>
 
                         <div className="flex sm:col-span-2 sm:justify-end">
-                            <Button
-                                type="submit"
-                                className="w-full sm:w-auto rounded-4xl flex"
-                                disabled={form.isSubmitting}
-                            >
-                                <span>View routine</span>
-                                <span className="text-2xl mb-0.5">&#8674;</span>
+                            <Button type="submit" className="w-full rounded-4xl sm:w-auto" loading={form.isSubmitting}>
+                                View routine
+                                <ArrowRight aria-hidden="true" />
                             </Button>
                         </div>
                     </Form>

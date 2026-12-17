@@ -1,10 +1,14 @@
 "use client"
 
 import { useQueryStates, parseAsInteger, parseAsString } from "nuqs"
+import { ErrorAlert } from "@/app/(main)/routine/(component)/error"
+import { Routine } from "@/app/(main)/routine/(component)/routine"
+import { RoutineStore } from "@/store/routine"
+import { Link } from "@/components/ui/link"
 import { QueryStore } from "@/store/query"
 import { Value } from "typebox/value"
-import type { Static } from "typebox"
 import { req } from "@/schema/api"
+import { Static } from "typebox"
 
 export default function RoutinePage() {
     const [params] = useQueryStates({
@@ -21,5 +25,30 @@ export default function RoutinePage() {
           ? stored
           : null
 
-    return <p>{JSON.stringify(query)}</p>
+    if (!query) {
+        return (
+            <ErrorAlert
+                title="Invalid request"
+                description="Some required parameters are missing or invalid."
+                action={<Link href="/">Search again</Link>}
+            />
+        )
+    }
+
+    const CachedRoutine = RoutineStore()
+    if (CachedRoutine && "routine" in CachedRoutine && CachedRoutine.routine.length > 0) {
+        const isValid = CachedRoutine.routine.every((entry) => {
+            return (
+                entry.department === query.department &&
+                entry.semester === query.semester &&
+                entry.shift === query.shift &&
+                entry.section === query.section
+            )
+        })
+
+        if (isValid) return <Routine query={query} routine={CachedRoutine} />
+    }
+
+    if (typeof window !== "undefined") RoutineStore.setState(null, true)
+    return <Routine query={query} routine={CachedRoutine!} />
 }

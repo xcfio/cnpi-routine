@@ -6,7 +6,7 @@ import { create } from "zustand"
 export const RoutineStore = create<Static<typeof RoutineData> | null>()(
     persist(() => null as Static<typeof RoutineData> | null, {
         name: "routine",
-        storage: createJSONStorage(() => sessionStorage),
+        storage: createJSONStorage(() => localStorage),
         merge: (persisted, current) => (persisted as Static<typeof RoutineData>) ?? current
     })
 )

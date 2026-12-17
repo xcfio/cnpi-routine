@@ -2,8 +2,7 @@ allowBuilds:
   lefthook: true
   sharp: false
   unrs-resolver: false
-minimumReleaseAgeExclude:
-    - typebox-to-valibot@0.0.2
+
 permissions:
   '@parcel/watcher':
     build: true
@@ -11,7 +10,11 @@ permissions:
     build: true
   drizzle-kit:
     skills: true
+
 skills:
   dirs:
     - .agents/skills
     - .claude/skills
+
+minimumReleaseAgeExclude:
+    - typebox-to-valibot@0.0.2

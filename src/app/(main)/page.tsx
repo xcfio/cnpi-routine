@@ -223,9 +223,11 @@ export default () => {
                                             >
                                                 <SelectValue>
                                                     {(item: (typeof Section)[number] | null) =>
-                                                        item ?? (
+                                                        field.isTouched && item ? (
+                                                            item
+                                                        ) : (
                                                             <span className="text-muted-foreground">
-                                                                Select your section
+                                                                Select your section (if any)
                                                             </span>
                                                         )
                                                     }

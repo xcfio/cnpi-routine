@@ -14,7 +14,12 @@ export default function RoutinePage() {
         section: parseAsString.withDefault("A")
     })
 
-    const query: Static<typeof req> | null = Value.Check(req, params) ? params : QueryStore()
+    const stored = QueryStore()
+    const query: Static<typeof req> | null = Value.Check(req, params)
+        ? params
+        : Value.Check(req, stored)
+          ? stored
+          : null
 
     return <p>{JSON.stringify(query)}</p>
 }

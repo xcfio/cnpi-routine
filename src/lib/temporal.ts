@@ -1,4 +1,4 @@
-// oxlint-disable no-negated-condition, no-extend-native, typescript/ban-ts-comment, typescript/prefer-ts-expect-error, eslint-js/no-restricted-syntax
+// oxlint-disable no-negated-condition, no-extend-native, typescript/ban-ts-comment, typescript/prefer-ts-expect-error, eslint-js/no-restricted-syntax, unicorn/no-typeof-undefined
 import { Temporal, toTemporalInstant } from "temporal-polyfill"
 
 // TODO: Drop temporal polyfill by 26th February 2027, when Temporal is supported in all major browsers (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal#browser_compatibility)

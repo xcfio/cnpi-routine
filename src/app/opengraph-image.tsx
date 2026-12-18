@@ -1,8 +1,8 @@
 // oxlint-disable next/no-img-element
 import { ImageResponse } from "next/og"
-import { readFile } from "fs/promises"
+import { readFile } from "node:fs/promises"
 import { config } from "@/lib/config"
-import { join } from "path"
+import { join } from "node:path"
 
 export const alt = `${config.name} - ${config.tagline}`
 export const size = {

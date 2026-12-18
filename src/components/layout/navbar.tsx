@@ -10,9 +10,9 @@ export function Navbar() {
                 <Link
                     variant={"ghost"}
                     href="/"
-                    className="flex items-center gap-2 px-0 hover:bg-background font-heading"
+                    className="flex items-center gap-1 px-0 hover:bg-background font-heading"
                 >
-                    <Logo />
+                    <Logo className="size-8" />
                     <span className="text-lg font-semibold tracking-tight">Class Routine</span>
                 </Link>
 

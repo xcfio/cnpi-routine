@@ -45,7 +45,7 @@ export default function ErrorFallback({ error, reset }: ErrorPageProps) {
     useEffect(() => {
         setMounted(true)
         setParticles(
-            // oxlint-disable-next-line typescript/no-unsafe-assignment
+            // oxlint-disable-next-line typescript/no-unsafe-assignment, unicorn/new-for-builtins
             [...Array(50)].map(() => ({
                 left: `${Math.random() * 100}%`,
                 top: `${Math.random() * 100}%`,

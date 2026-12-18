@@ -2,7 +2,7 @@ import { defineConfig } from "oxlint"
 
 export default defineConfig({
     options: { typeAware: true },
-    plugins: ["node", "nextjs", "eslint", "typescript"],
+    plugins: ["node", "nextjs", "eslint", "typescript", "unicorn"],
     jsPlugins: [{ name: "eslint-js", specifier: "oxlint-plugin-eslint" }],
     categories: {
         correctness: "error",
@@ -29,6 +29,7 @@ export default defineConfig({
         "typescript/strict-boolean-expressions": "off",
         "typescript/no-unsafe-type-assertion": "off",
         "typescript/no-unsafe-member-access": "off",
+        "unicorn/prefer-node-protocol": "error",
         "typescript/no-unsafe-argument": "off",
         "typescript/strict-void-return": "off",
         "eslint/max-lines-per-function": "off",

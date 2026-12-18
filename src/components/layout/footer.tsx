@@ -5,10 +5,11 @@ import { config } from "@/lib/config"
 import Link from "next/link"
 
 const Links = [
-    { Icon: Globe, href: "https://xcfio.com" },
-    { Icon: Mail, href: `mailto:${config.contact.email}` },
-    { Icon: MessageCircle, href: `https://wa.me/${config.contact.address}` }
+    { Icon: Globe, label: "Website", href: "https://xcfio.com", external: true },
+    { Icon: Mail, label: "Email", href: `mailto:${config.contact.email}`, external: false },
+    { Icon: MessageCircle, label: "Discord community", href: "https://dsc.gg/xcfio", external: true }
 ]
+
 const FooterSections = [
     {
         heading: "Section A",
@@ -33,66 +34,81 @@ const FooterSections = [
     }
 ]
 
+const focusRing =
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:rounded-sm"
+
 export function Footer() {
     return (
-        <footer className="border-t border-border/60">
+        <footer className="border-t border-border">
+            <h2 className="sr-only">Site footer</h2>
+
             <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
                 <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
                     <div>
-                        <Link href="/" className="flex items-center gap-1 font-heading">
-                            <Logo />
+                        <Link href="/" className={`flex items-center gap-1 font-heading ${focusRing}`}>
+                            <Logo className="size-8" aria-hidden="true" focusable="false" />
                             <span className="text-lg font-semibold tracking-tight">{config.name}</span>
                         </Link>
                         <p className="mt-4 max-w-xs text-sm text-muted-foreground">{config.tagline}</p>
-                        <div className="mt-6 flex items-center gap-3">
-                            {Links.map(({ Icon, href }, Index) => (
-                                <Link
-                                    key={Index}
-                                    href={href}
-                                    aria-label={`Link of ${new URL(href).origin}`}
-                                    className="flex size-9 items-center justify-center rounded-full border border-border/60 text-muted-foreground transition-colors hover:border-border hover:text-foreground"
-                                >
-                                    <Icon className="size-4" />
-                                </Link>
+
+                        <ul className="mt-6 flex items-center gap-3" aria-label="Contact and social links">
+                            {Links.map(({ Icon, label, href, external }) => (
+                                <li key={href}>
+                                    <Link
+                                        href={href}
+                                        aria-label={external ? `${label} (opens in a new tab)` : label}
+                                        className={`flex size-11 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors motion-reduce:transition-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring`}
+                                        {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                                    >
+                                        <Icon className="size-4" aria-hidden="true" focusable="false" />
+                                    </Link>
+                                </li>
                             ))}
-                        </div>
+                        </ul>
                     </div>
 
-                    {FooterSections.map((column) => (
-                        <div key={column.heading}>
-                            <h3 className="text-sm font-semibold font-heading">{column.heading}</h3>
-                            <ul className="mt-4 flex flex-col gap-3">
-                                {column.links.map((link) => (
-                                    <li key={link.label}>
-                                        <Link
-                                            href={link.href}
-                                            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                                        >
-                                            {link.label}
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    ))}
+                    {FooterSections.map((column) => {
+                        const headingId = `footer-${column.heading.toLowerCase().replaceAll(/\s+/gu, "-")}`
+                        return (
+                            <nav key={column.heading} aria-labelledby={headingId}>
+                                <h3 id={headingId} className="text-sm font-semibold font-heading">
+                                    {column.heading}
+                                </h3>
+                                <ul className="mt-4 flex flex-col gap-3">
+                                    {column.links.map((link) => (
+                                        <li key={link.label}>
+                                            <Link
+                                                href={link.href}
+                                                className={`inline-block py-1 text-sm text-muted-foreground transition-colors motion-reduce:transition-none hover:text-foreground hover:underline ${focusRing}`}
+                                            >
+                                                {link.label}
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </nav>
+                        )
+                    })}
                 </div>
 
-                <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border/60 pt-8 sm:flex-row">
+                <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
                     <p className="text-xs text-muted-foreground">
                         © {Temporal.Now.plainDateISO().year} {config.authors[0].name}. Released under the{" "}
                         <Link
-                            className="hover:underline active:underline"
+                            className={`underline underline-offset-2 hover:text-foreground ${focusRing}`}
                             href="https://github.com/xcfio/cnpi-routine/blob/main/LICENSE"
+                            target="_blank"
+                            rel="noopener noreferrer"
                         >
-                            MIT License
+                            MIT License<span className="sr-only"> (opens in a new tab)</span>
                         </Link>
                         .
                     </p>
 
                     <Tooltip>
                         <TooltipTrigger
-                            render={<time dateTime={config.edited.toPlainDate().toString()} />}
-                            className="text-xs text-muted-foreground"
+                            render={<time dateTime={config.edited.toPlainDate().toString()} tabIndex={0} />}
+                            className={`text-xs text-muted-foreground ${focusRing}`}
                         >
                             Last updated: {config.edited.toPlainDate().toLocaleString("en-GB")}
                         </TooltipTrigger>

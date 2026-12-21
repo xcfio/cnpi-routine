@@ -1,9 +1,6 @@
 import ky from "ky"
 
-export const api = ky.create({
-    prefix: process.env.NEXT_PUBLIC_API_ENDPOINT ?? "http://localhost:7200",
-    credentials: "include"
-})
+export const api = ky.create()
 
 export const fetcher = {
     get: <T>(url: string) => api.get(url).json<T>(),

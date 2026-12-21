@@ -1,7 +1,6 @@
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import type { ComponentProps, ReactNode } from "react"
 import { CircleAlertIcon } from "lucide-react"
-
-import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
 
 type ErrorAlertProps = Omit<ComponentProps<typeof Alert>, "title" | "variant" | "children"> & {
     title?: ReactNode

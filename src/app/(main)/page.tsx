@@ -8,6 +8,7 @@ import { Form, Field, useForm } from "@formisch/react"
 import { ArrowRight, CircleAlert } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { toValibot } from "typebox-to-valibot"
+import { LastFetchedAt } from "@/store/time"
 import { useRouter } from "next/navigation"
 import { QueryStore } from "@/store/query"
 import { valuesOf } from "@/schema/util"
@@ -36,6 +37,8 @@ export default () => {
     function onSubmit(data: InferOutput<typeof schema>) {
         if (Value.Check(req, data)) {
             QueryStore.setState(data)
+            LastFetchedAt.setState({ time: Temporal.Now.instant().toString() })
+
             router.push(
                 `/routine?${new URLSearchParams(Object.fromEntries(Object.entries(data).map(([k, v]) => [k, String(v)])))}`
             )

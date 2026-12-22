@@ -1,5 +1,7 @@
 "use client"
 
+import { isCacheValid } from "@/app/(main)/routine/(component)/is-cache-valid"
+import { useHydrated } from "@/app/(main)/routine/(component)/use-hydrated"
 import { useQueryStates, parseAsInteger, parseAsString } from "nuqs"
 import { ErrorAlert } from "@/app/(main)/routine/(component)/error"
 import { Routine } from "@/app/(main)/routine/(component)/routine"
@@ -8,48 +10,12 @@ import { Button } from "@/components/ui/button"
 import { RoutineStore } from "@/store/routine"
 import { LastFetchedAt } from "@/store/time"
 import { Link } from "@/components/ui/link"
-import { useEffect, useState } from "react"
 import { QueryStore } from "@/store/query"
 import { req, res } from "@/schema/api"
 import { Value } from "typebox/value"
 import { Static } from "typebox"
 import { HTTPError } from "ky"
 import useSWR from "swr"
-
-function useHydrated() {
-    const [hydrated, setHydrated] = useState(false)
-
-    useEffect(() => {
-        const stores = [QueryStore, RoutineStore, LastFetchedAt]
-        const check = () => setHydrated(stores.every((s) => s.persist.hasHydrated()))
-
-        check()
-        const clean = stores.map((s) => s.persist.onFinishHydration(check))
-        return () => clean.forEach((u) => u())
-    }, [])
-
-    return hydrated
-}
-
-function isCacheValid(
-    cache: ReturnType<(typeof RoutineStore)["getState"]>,
-    query: ReturnType<(typeof QueryStore)["getState"]>,
-    create: ReturnType<(typeof LastFetchedAt)["getState"]>
-): cache is Static<typeof res> {
-    if (!cache || !query || !create || !create.time) return false
-    if (!Value.Check(res, cache)) return false
-
-    const expiry = Temporal.Instant.from(create.time).add({ hours: 720 })
-    if (Temporal.Instant.compare(expiry, Temporal.Now.instant()) < 0) return false
-
-    return cache.routine.every(
-        (e) =>
-            e.department === query.department &&
-            e.semester === query.semester &&
-            e.shift === query.shift &&
-            e.section === query.section
-    )
-}
 
 export default function RoutinePage() {
     const [params] = useQueryStates({

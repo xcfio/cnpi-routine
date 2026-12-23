@@ -11,6 +11,7 @@ import { RoutineStore } from "@/store/routine"
 import { LastFetchedAt } from "@/store/time"
 import { Link } from "@/components/ui/link"
 import { QueryStore } from "@/store/query"
+import { useEffect, useRef } from "react"
 import { req, res } from "@/schema/api"
 import { Value } from "typebox/value"
 import { Static } from "typebox"
@@ -25,6 +26,7 @@ export default function RoutinePage() {
         section: parseAsString.withDefault("A")
     })
 
+    const trackedRoutine = useRef<string | null>(null)
     const hydrated = useHydrated()
     const stored = QueryStore()
     const cache = RoutineStore()
@@ -35,6 +37,10 @@ export default function RoutinePage() {
         : Value.Check(req, stored)
           ? stored
           : null
+
+    const routineIdentifier = query
+        ? `${query.department}-${query.semester}/${query.shift}(${query.section ?? "N/A"})`
+        : null
 
     const hasValidCache = hydrated && isCacheValid(cache, query, time)
 
@@ -51,6 +57,21 @@ export default function RoutinePage() {
             RoutineStore.setState(x)
         }
     })
+
+    useEffect(() => {
+        if (
+            !routineIdentifier ||
+            !hydrated ||
+            isLoading ||
+            (!hasValidCache && (error || !data)) ||
+            trackedRoutine.current === routineIdentifier
+        ) {
+            return
+        }
+
+        window.umami?.track(routineIdentifier)
+        trackedRoutine.current = routineIdentifier
+    }, [routineIdentifier, hydrated, isLoading, hasValidCache, error, data])
 
     if (!hydrated || isLoading) {
         return <Loading title="Loading your routine" description="Getting your exercises and schedule ready." />

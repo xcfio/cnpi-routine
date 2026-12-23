@@ -4,7 +4,8 @@ import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "@/c
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Field as UIField, FieldError, FieldLabel } from "@/components/ui/field"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Form, Field, useForm } from "@formisch/react"
+import { useFormatForAria, useHotkey } from "@tanstack/react-hotkeys"
+import { Form, Field, submit, useForm } from "@formisch/react"
 import { ArrowRight, CircleAlert } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { toValibot } from "typebox-to-valibot"
@@ -29,10 +30,12 @@ const Section = valuesOf(req.properties.section).map((x) => x.code)
 const Semester = valuesOf(req.properties.semester).map((x) => x.code)
 
 export default () => {
+    const router = useRouter()
     const form = useForm({ schema })
     const [error, setError] = useState<string | null>(null)
 
-    const router = useRouter()
+    const formatForAria = useFormatForAria()
+    useHotkey("Enter", () => submit(form))
 
     function onSubmit(data: InferOutput<typeof schema>) {
         if (Value.Check(req, data)) {
@@ -264,7 +267,12 @@ export default () => {
                         </Field>
 
                         <div className="flex sm:col-span-2 sm:justify-end">
-                            <Button type="submit" className="w-full rounded-4xl sm:w-auto" loading={form.isSubmitting}>
+                            <Button
+                                type="submit"
+                                className="w-full rounded-4xl sm:w-auto"
+                                loading={form.isSubmitting}
+                                aria-keyshortcuts={formatForAria("Enter")}
+                            >
                                 View routine
                                 <ArrowRight aria-hidden="true" />
                             </Button>

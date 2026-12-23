@@ -23,11 +23,14 @@ const schema = toValibot(req)
 const Department = valuesOf(req.properties.department)
 const DepartmentCode = Department.map((x) => x.code)
 
+const Semester = valuesOf(req.properties.semester)
+const SemesterCode = Semester.map((x) => x.code)
+
 const Shift = valuesOf(req.properties.shift)
 const ShiftCode = Shift.map((x) => x.code)
 
-const Section = valuesOf(req.properties.section).map((x) => x.code)
-const Semester = valuesOf(req.properties.semester).map((x) => x.code)
+const Section = valuesOf(req.properties.section)
+const SectionCode = Section.map((x) => x.code)
 
 export default () => {
     const router = useRouter()
@@ -175,7 +178,7 @@ export default () => {
                         <Field of={form} path={["semester"]}>
                             {(field) => {
                                 const invalid = field.errors !== null
-                                const selected = Semester.find((x) => x === field.input) ?? null
+                                const selected = SemesterCode.find((x) => x === field.input) ?? null
 
                                 return (
                                     <UIField invalid={invalid} className="min-w-0">
@@ -194,8 +197,12 @@ export default () => {
                                                 onBlur={field.props.onBlur}
                                             >
                                                 <SelectValue>
-                                                    {(item: (typeof Semester)[number] | null) =>
-                                                        item ?? (
+                                                    {(item: (typeof SemesterCode)[number] | null) =>
+                                                        item ? (
+                                                            <span className="truncate">
+                                                                {Semester.find((x) => x.code === item)?.description}
+                                                            </span>
+                                                        ) : (
                                                             <span className="text-muted-foreground">
                                                                 Select your semester
                                                             </span>
@@ -205,8 +212,8 @@ export default () => {
                                             </SelectTrigger>
                                             <SelectPopup>
                                                 {Semester.map((item) => (
-                                                    <SelectItem key={item} value={item} className="min-h-11">
-                                                        {item}
+                                                    <SelectItem key={item.code} value={item.code} className="min-h-11">
+                                                        {item.description}
                                                     </SelectItem>
                                                 ))}
                                             </SelectPopup>
@@ -220,7 +227,7 @@ export default () => {
                         <Field of={form} path={["section"]}>
                             {(field) => {
                                 const invalid = field.errors !== null
-                                const selected = Section.find((x) => x === field.input) ?? null
+                                const selected = SectionCode.find((x) => x === field.input) ?? null
 
                                 return (
                                     <UIField invalid={invalid} className="min-w-0 sm:col-span-2">
@@ -238,9 +245,9 @@ export default () => {
                                                 onBlur={field.props.onBlur}
                                             >
                                                 <SelectValue>
-                                                    {(item: (typeof Section)[number] | null) =>
+                                                    {(item: (typeof SectionCode)[number] | null) =>
                                                         field.isTouched && item ? (
-                                                            item
+                                                            Section.find((x) => x.code === item)?.description
                                                         ) : (
                                                             <span className="text-muted-foreground">
                                                                 Select your section (if any)
@@ -254,8 +261,8 @@ export default () => {
                                                     No section
                                                 </SelectItem>
                                                 {Section.map((item) => (
-                                                    <SelectItem key={item} value={item} className="min-h-11">
-                                                        {item}
+                                                    <SelectItem key={item.code} value={item.code} className="min-h-11">
+                                                        {item.description}
                                                     </SelectItem>
                                                 ))}
                                             </SelectPopup>

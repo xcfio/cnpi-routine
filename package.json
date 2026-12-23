@@ -45,14 +45,14 @@
         }
     },
     "dependencies": {
-        "@base-ui/react": "^1.9.0",
+        "@base-ui/react": "^1.10.0",
         "@formisch/react": "^1.2.0",
         "@tanstack/react-hotkeys": "^1.1.0",
         "class-variance-authority": "^0.7.1",
         "cn": "^0.5.2",
         "ky": "^2.3.0",
-        "lucide-react": "^1.93.0",
-        "next": "16.5.2",
+        "lucide-react": "^1.95.0",
+        "next": "16.5.3",
         "next-themes": "^0.4.6",
         "nuqs": "^2.10.3",
         "react": "19.3.1",
@@ -62,10 +62,10 @@
         "swr": "^2.5.1",
         "temporal-polyfill": "^1.0.9",
         "tw-animate-css": "^1.5.0",
-        "typebox": "^1.4.9",
+        "typebox": "^1.4.12",
         "typebox-to-valibot": "^0.0.2",
         "valibot": "^1.6.0",
-        "zustand": "^5.1.0"
+        "zustand": "^5.1.1"
     },
     "devDependencies": {
         "@commitlint/config-conventional": "^21.3.0",
@@ -77,11 +77,11 @@
         "@types/react-dom": "^19.3.0",
         "commitlint": "^21.3.0",
         "lefthook": "^2.3.3",
-        "oxlint": "^1.98.0",
-        "oxlint-plugin-eslint": "^1.98.0",
-        "oxlint-tsgolint": "^7.0.2009",
+        "oxlint": "^1.99.0",
+        "oxlint-plugin-eslint": "^1.99.0",
+        "oxlint-tsgolint": "^7.1.2000",
         "prettier": "^3.10.3",
         "tailwindcss": "4.3.5",
-        "typescript": "7.0.2"
+        "typescript": "7.1.2"
     }
 }

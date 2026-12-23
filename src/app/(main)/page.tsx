@@ -126,55 +126,6 @@ export default () => {
                             }}
                         </Field>
 
-                        <Field of={form} path={["shift"]}>
-                            {(field) => {
-                                const invalid = field.errors !== null
-                                const selected = ShiftCode.find((x) => x === field.input) ?? null
-
-                                return (
-                                    <UIField invalid={invalid} className="min-w-0">
-                                        <FieldLabel>Shift</FieldLabel>
-                                        <Select
-                                            name={field.props.name}
-                                            inputRef={field.props.ref}
-                                            value={selected}
-                                            onValueChange={(item) => field.onChange(item!)}
-                                            required
-                                        >
-                                            <SelectTrigger
-                                                className="min-h-11 w-full"
-                                                autoFocus={field.props.autoFocus}
-                                                onFocus={field.props.onFocus}
-                                                onBlur={field.props.onBlur}
-                                            >
-                                                <SelectValue>
-                                                    {(item: (typeof ShiftCode)[number] | null) =>
-                                                        item ? (
-                                                            <span className="truncate">
-                                                                {Shift.find((x) => x.code === item)?.description}
-                                                            </span>
-                                                        ) : (
-                                                            <span className="text-muted-foreground">
-                                                                Select your shift
-                                                            </span>
-                                                        )
-                                                    }
-                                                </SelectValue>
-                                            </SelectTrigger>
-                                            <SelectPopup>
-                                                {Shift.map((x) => (
-                                                    <SelectItem key={x.code} value={x.code} className="min-h-11">
-                                                        {x.description}
-                                                    </SelectItem>
-                                                ))}
-                                            </SelectPopup>
-                                        </Select>
-                                        <FieldError match={invalid}>Select your shift.</FieldError>
-                                    </UIField>
-                                )
-                            }}
-                        </Field>
-
                         <Field of={form} path={["semester"]}>
                             {(field) => {
                                 const invalid = field.errors !== null
@@ -219,6 +170,55 @@ export default () => {
                                             </SelectPopup>
                                         </Select>
                                         <FieldError match={invalid}>Select your semester.</FieldError>
+                                    </UIField>
+                                )
+                            }}
+                        </Field>
+
+                        <Field of={form} path={["shift"]}>
+                            {(field) => {
+                                const invalid = field.errors !== null
+                                const selected = ShiftCode.find((x) => x === field.input) ?? null
+
+                                return (
+                                    <UIField invalid={invalid} className="min-w-0">
+                                        <FieldLabel>Shift</FieldLabel>
+                                        <Select
+                                            name={field.props.name}
+                                            inputRef={field.props.ref}
+                                            value={selected}
+                                            onValueChange={(item) => field.onChange(item!)}
+                                            required
+                                        >
+                                            <SelectTrigger
+                                                className="min-h-11 w-full"
+                                                autoFocus={field.props.autoFocus}
+                                                onFocus={field.props.onFocus}
+                                                onBlur={field.props.onBlur}
+                                            >
+                                                <SelectValue>
+                                                    {(item: (typeof ShiftCode)[number] | null) =>
+                                                        item ? (
+                                                            <span className="truncate">
+                                                                {Shift.find((x) => x.code === item)?.description}
+                                                            </span>
+                                                        ) : (
+                                                            <span className="text-muted-foreground">
+                                                                Select your shift
+                                                            </span>
+                                                        )
+                                                    }
+                                                </SelectValue>
+                                            </SelectTrigger>
+                                            <SelectPopup>
+                                                {Shift.map((x) => (
+                                                    <SelectItem key={x.code} value={x.code} className="min-h-11">
+                                                        {x.description}
+                                                    </SelectItem>
+                                                ))}
+                                            </SelectPopup>
+                                        </Select>
+                                        <FieldError match={invalid}>Select your shift.</FieldError>
                                     </UIField>
                                 )
                             }}

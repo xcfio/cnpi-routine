@@ -1,6 +1,7 @@
 import { Theme } from "@/components/tools/theme"
 import { Logo } from "@/components/icon/logo"
 import { Link } from "@/components/ui/link"
+import { Github } from "@/components/icon/github"
 import { ArrowRight } from "lucide-react"
 
 export function Navbar() {
@@ -19,8 +20,14 @@ export function Navbar() {
                 <div className="flex items-center justify-center gap-2">
                     <Theme />
 
-                    <Link className="rounded-full" href={"/contact"}>
-                        {"Contact"}
+                    <Link
+                        className="rounded-full"
+                        href="https://github.com/xcfio/cnpi-routine"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <Github className="size-4" />
+                        {"GitHub"}
                         <ArrowRight className="size-4" />
                     </Link>
                 </div>

@@ -18,7 +18,7 @@ export default ({ children }: { children: ReactNode }) => {
                 <Navbar />
                 {children}
             </div>
-            <Footer />
+            {/* <Footer /> */}
         </Suspense>
     )
 }

@@ -4,7 +4,6 @@ import { config } from "@/lib/config"
 const description = "View your selected class schedule for Chapai Nawabganj Polytechnic Institute."
 
 export const metadata: Metadata = {
-    title: "Your Class Routine",
     description,
     alternates: {
         canonical: "/routine"
@@ -21,14 +20,14 @@ export const metadata: Metadata = {
         type: "website",
         locale: "en_US",
         url: new URL("/routine", config.url),
-        title: `Your Class Routine | ${config.name}`,
+        title: config.name,
         description,
         siteName: config.name,
         images: [new URL("/opengraph-image", config.url)]
     },
     twitter: {
         card: "summary_large_image",
-        title: `Your Class Routine | ${config.name}`,
+        title: config.name,
         description,
         images: [new URL("/twitter-image", config.url)]
     }

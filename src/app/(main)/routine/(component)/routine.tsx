@@ -85,7 +85,7 @@ export function Routine({ query, routine }: { query: Static<typeof req>; routine
                 <CardHeader>
                     <CardTitle render={<h1 />}>Class Routine</CardTitle>
                     <CardDescription>
-                        Department: {Department.find((x) => x.code === department)?.description},{" "}
+                        {Department.find((x) => x.code === department)?.description},{" "}
                         {Semester.find((x) => x.code === semester)?.description},{" "}
                         {Shift.find((x) => x.code === shift)?.description},{" "}
                         {Section.find((x) => x.code === section)?.description}

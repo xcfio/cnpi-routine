@@ -90,11 +90,11 @@ export function Routine({ query, routine }: { query: Static<typeof req>; routine
                         {Shift.find((x) => x.code === shift)?.description},{" "}
                         {Section.find((x) => x.code === section)?.description}
                     </CardDescription>
-                    <CardAction>
+                    {/* <CardAction>
                         <Button variant="outline" onClick={onClick} aria-keyshortcuts={formatForAria("Control+S")}>
                             Download <Kbd className="hidden lg:flex text-center">{formatForDisplay("Control+S")}</Kbd>
                         </Button>
-                    </CardAction>
+                    </CardAction> */}
                 </CardHeader>
 
                 <CardPanel className="flex flex-col gap-8">

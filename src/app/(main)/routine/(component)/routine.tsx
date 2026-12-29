@@ -238,6 +238,7 @@ export function Routine({ query, routine }: { query: Static<typeof req>; routine
                                                 variant="link"
                                                 aria-label={`Call ${t.name}, ${t.phone}`}
                                                 render={<a href={`tel:${t.phone}`} />}
+                                                className="tabular-nums"
                                             >
                                                 {t.phone}
                                             </Button>

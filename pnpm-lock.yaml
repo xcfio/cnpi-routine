@@ -237,8 +237,8 @@ importers:
         specifier: ^1.5.0
         version: 1.5.0
       typebox:
-        specifier: ^1.4.12
-        version: 1.4.12
+        specifier: ^1.4.13
+        version: 1.4.13
       typebox-to-valibot:
         specifier: ^0.0.2
         version: 0.0.2(typescript@7.1.2)
@@ -2572,8 +2572,8 @@ packages:
     resolution: {integrity: sha512-/AvEr5ij19t33qpoLNA4/ksVTjIfRnfDRuIjMlZPZszyLM4KiP8Ss8oCAQ0a3flaqGuBYVk9dRX2JajTtxYR1A==}
     engines: {node: '>=24'}
 
-  typebox@1.4.12:
-    resolution: {integrity: sha512-zHVc+dPJxfHkGwU5A04vR4cVxp2VYfsKGoio2ULDfQqj3/gFqk+ywQC2LGwF9r3IRdjxdb8irqf5KT2p3vOcWA==}
+  typebox@1.4.13:
+    resolution: {integrity: sha512-8yHx/kHpgzmk1hBFHGkx6ok2Ncsr2Y34Hm1jCxgVVw1ZsQvWT9x5bbRQN4u/YzD5qFTF9Bi64UlEEeaAljXsRQ==}
 
   typescript@7.1.2:
     resolution: {integrity: sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==}
@@ -4544,12 +4544,12 @@ snapshots:
 
   typebox-to-valibot@0.0.2(typescript@7.1.2):
     dependencies:
-      typebox: 1.4.12
+      typebox: 1.4.13
       valibot: 1.6.0(typescript@7.1.2)
     transitivePeerDependencies:
       - typescript
 
-  typebox@1.4.12: {}
+  typebox@1.4.13: {}
 
   typescript@7.1.2:
     optionalDependencies:
